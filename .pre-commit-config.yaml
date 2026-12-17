@@ -25,6 +25,42 @@ repos:
     hooks:
       - id: missing-executable-flag-for-python-file
       - id: missing-executable-flag-for-shell-file
+  # REUSE / Copyright
+  - repo: https://git.knut.univention.de/univention/infrastructure/pre-commit-hooks/pre-commit-copyright
+    rev: 0.2.1
+    hooks:
+      - id: update-copyright-year
+        args: ["-y", "2026"]
+        stages: [ manual ]
+      - id: reuse-toml-dry-run
+      - id: reuse-toml
+        stages: [ manual ]
+  - repo: https://github.com/fsfe/reuse-tool
+    rev: v6.3.0
+    hooks:
+      - id: reuse
+        alias: reuse-annotate
+        name: "reuse annotate"
+        args: [
+            "annotate",
+            "-c", "Univention GmbH",
+            "-l", "AGPL-3.0-only",
+            "--template", "univention",
+            "--skip-unrecognised",
+            "--skip-existing", # or "--merge-copyrights" but it breaks
+            "--skip-global",
+        ]
+        pass_filenames: true
+        description: "Annotate all unlicensed files as AGPL-3.0-only with Univention GmbH copyright"
+        stages: [ manual ]
+        # ignoring __init__.py due to https://github.com/fsfe/reuse-tool/issues/1179
+        <<: &common
+          exclude: "^.*__init__.py$"
+      - id: reuse
+        alias: reuse-lint
+        stages: [ manual ]
+      - id: reuse-lint-file
+        <<: *common
 
   # DEBIAN
   - repo: https://git.knut.univention.de/univention/infrastructure/pre-commit-debian.git
