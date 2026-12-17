@@ -76,3 +76,5 @@ cookbooks/in8-univention
 
 #pyenv
 .python-version
+# pre-commit cache of the CI job (PRE_COMMIT_HOME inside the checkout)
+.cache/
