@@ -37,7 +37,7 @@ case "$1" in
     remove)
         # Remove service user
         udm users/user remove --ignore_not_exists --dn "uid=ucs-sync,cn=users,$(ucr get ldap/base)"
-        
+
         # Remove the home directory
         rm -rf /var/lib/univention-user-group-sync
 

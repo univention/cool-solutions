@@ -5,6 +5,7 @@
 from typing import Dict, List, Optional
 
 import ldap.dn
+
 import univention.nextcloud_samba.common as common
 from univention.listener import ListenerModuleHandler
 

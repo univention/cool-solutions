@@ -30,6 +30,7 @@
 
 import argparse
 import sys
+
 import univention.config_registry
 
 from .restore_ldap_object_from_backup import MyRestore

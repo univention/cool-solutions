@@ -40,6 +40,7 @@ import univention.admin.uldap
 from univention.config_registry import ConfigRegistry
 from univention.config_registry.frontend import ucr_update
 
+
 ucr = ConfigRegistry()
 ucr.load()
 

@@ -8,7 +8,9 @@ Configuration checks for gpg settings in LUSD import.
 """
 
 import os.path
+
 import gnupg
+
 from ucsschool.importer.exceptions import InitialisationError
 from ucsschool.importer.utils.configuration_checks import ConfigurationChecks
 

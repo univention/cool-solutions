@@ -8,6 +8,7 @@ Configuration checks for class_level in LUSD import.
 """
 
 import re
+
 from ucsschool.importer.exceptions import InitialisationError
 from ucsschool.importer.utils.configuration_checks import ConfigurationChecks
 

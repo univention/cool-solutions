@@ -7,16 +7,16 @@
 XML reader for importing users.
 """
 
-import re
 import base64
-import xmltodict
+import re
+
 import gnupg
+import xmltodict
+
+from ucsschool.importer.exceptions import UcsSchoolImportError, UcsSchoolImportFatalError
 from ucsschool.importer.models.import_user import ImportUser
-from ucsschool.importer.exceptions import (
-    UcsSchoolImportError,
-    UcsSchoolImportFatalError,
-)
 from ucsschool.importer.reader.http_api_csv_reader import HttpApiCsvReader
+
 
 try:
     from typing import Dict

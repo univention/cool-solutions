@@ -33,6 +33,7 @@ import univention.admin.handlers
 import univention.admin.syntax
 from univention.admin.layout import Group, Tab
 
+
 translation = univention.admin.localization.translation(
     "univention.admin.handlers.sudo.rule"
 )

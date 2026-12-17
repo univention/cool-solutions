@@ -10,6 +10,7 @@ import contextlib
 from typing import Dict, List, Optional  # noqa: F811
 
 import ldap.dn
+
 from univention.config_registry import ucr
 from univention.listener import ListenerModuleHandler
 from univention.nextcloud_samba import common

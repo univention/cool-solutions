@@ -39,7 +39,9 @@ import sys
 
 from sanis_import import LegalWardException, NoSchoolException, SanisImport
 from sanis_models import Codes
+
 from univention.config_registry import ConfigRegistry
+
 
 # API URLs
 TOKEN_URL = 'https://auth.stage.niedersachsen-login.schule/realms/SANIS/protocol/openid-connect/token'

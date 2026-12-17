@@ -35,10 +35,12 @@ import shutil
 import sys
 import tempfile
 
+import ldap
+
 import univention.admin.modules
 import univention.admin.objects
-import ldap
 from univention.config_registry import ucr
+
 
 baseDN = ucr.get('ldap/base', None)
 vbs_filename = ucr.get('printer/assignment/vbs/template', '/usr/share/univention-printer-assignment/printer-assignment-template.vbs')

@@ -8,7 +8,7 @@ systemctl reload apache2.service
 
 ucr set mysql/config/mysqld/innodb_file_format="Barracuda" mysql/config/mysqld/innodb_file_per_table=1 mysql/config/mysqld/innodb_large_prefix=1
 systemctl restart mysqld.service
- 
+
 # Create a database
 ## Generate your database password according to your machine password policy and save it in a secret file
 eval "$(ucr --shell search machine/password/length machine/password/complexity)"
@@ -18,7 +18,7 @@ moodle_db_password="$(pwgen -1 -scn 20 | tee /etc/mysql-moodle.secret)"
 
 ## Create your moodle database and moodle database user
 mysql -u root --password=$(cat /etc/mysql.secret) -e \
-"CREATE DATABASE moodle DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci; 
+"CREATE DATABASE moodle DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 GRANT SELECT,INSERT,UPDATE,DELETE,CREATE,CREATE TEMPORARY TABLES,DROP,INDEX,ALTER ON moodle.* TO 'moodle'@'localhost' IDENTIFIED BY '$moodle_db_password';"
 
 # Download Moodle code

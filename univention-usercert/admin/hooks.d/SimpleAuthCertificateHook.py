@@ -1,8 +1,9 @@
-from univention.admin.hook import simpleHook
-import univention.debug as ud
+import base64
 
 import M2Crypto
-import base64
+
+import univention.debug as ud
+from univention.admin.hook import simpleHook
 
 
 class SimpleAuthCertificateHook(simpleHook):

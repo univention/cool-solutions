@@ -31,20 +31,23 @@
 # /usr/share/common-licenses/AGPL-3; if not, see
 # <http://www.gnu.org/licenses/>.
 
-import pickle
-import pwd
 import grp
 import os
+import pickle
+import pwd
 import re
 import tempfile
 import time
-import univention.debug
-import univention.uldap
-import univention.config_registry
-import listener
 from typing import Dict, List
 
 from ldap.dn import dn2str, str2dn
+
+import univention.config_registry
+import univention.debug
+import univention.uldap
+
+import listener
+
 
 name = 'univention_user_group_sync_source_generate'
 description = 'Store user and group information to be transferred to another system.'

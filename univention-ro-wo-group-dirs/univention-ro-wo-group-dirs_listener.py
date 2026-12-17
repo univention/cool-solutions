@@ -31,14 +31,18 @@
 # <http://www.gnu.org/licenses/>.
 
 __package__ = ''  # workaround for PEP 366
-import listener
 import os
 import re
-import univention.debug
 import subprocess
 import time
+
 import univention.admin.uldap
+import univention.debug
 from univention.config_registry import ConfigRegistry
+
+import listener
+
+
 ucr = ConfigRegistry()
 ucr.load()
 
