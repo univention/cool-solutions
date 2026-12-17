@@ -1,0 +1,146 @@
+# SPDX-FileCopyrightText: 2025-2026 Univention GmbH
+# SPDX-License-Identifier: CC0-1.0
+[tool.isort]
+py_version = "311"
+combine_as_imports = true
+filter_files = true
+force_grid_wrap = false
+known_first_party = "ucsschool,univention"
+known_third_party = "apt,apt_pkg,atexit,bzrlib,cherrypy,concurrent,Crypto,cryptography,daemon,debian,defusedxml,docker,genshi,OpenSSL,PAM,pexpect,PIL,pyasn1,PyQt4,saml2,StringIO,sqlalchemy,tornado,yattag,colorlog,commands,cups,dateutil,dns,DNS,ipaddr,lazy_object_proxy,ldap,ldb,ldif,magic,mock,netifaces,notifier,prometheus_client,psutil,pycurl,pytest,pytz,requests,samba,six,smbpasswd,tdb,urllib3,urlparse,utils"
+known_local_folder = "listener,adconnector,appcentertest,appcenteruninstalltest,dockertest,s4connector,dnstests,grep_traceback,essential,samltest,ldap_glue,ldap_glue_s4,quota_test,quota_cache,umc"
+line_length = 120
+multi_line_output = 5
+include_trailing_comma = true
+lines_after_imports = 2
+skip = "doc/doc-common/,base/univention-system-setup/tests,services/univention-ldb-modules,packaging/ucslint/testframework"
+skip_glob = "venv/*"
+
+[tool.flake8]
+extend-ignore = ["W191", "E501"]
+
+[tool.ruff]
+target-version = "py311"
+output-format = "concise"
+
+line-length = 180
+
+[tool.ruff.lint]
+external = ["I001"]
+extend-select = ["I001"]
+ignore = [
+ "E501",  # ignore line length
+ "T20",  # allow use of print()
+ "I",  # isort, the original isort is still more acurate
+ "N",  # ignore non PEP-8 conform names
+ "RUF105",  # noqa-comments
+ "ANN",  # missing type annotation
+ "ERA",  # don't remove commented out code
+ "ARG",  # ignore unused arguments
+ "EM",  # ignore strings instead of variable preference in exception raising
+ "FURB105",  # print-empty-string
+
+ "RUF100",  # https://github.com/astral-sh/ruff/issues/2406, https://github.com/astral-sh/ruff/issues/2407
+
+ # current violations:
+ "TRY002",  # raise-exception-or-base-exception
+ "UP031",  # printf-string-formatting
+ "UP006",  # non-pep585-annotation
+ "UP032",  # str-format
+ "BLE001",  # catch-exception-or-base-exception
+ "RUF012",  # mutable-class-default
+ "UP009",  # utf8-encoding-declaration
+ "F821",  # undefined-name
+ "UP035",  # deprecated-import
+ "EXE001",  # non-executable-file-with-shebang
+ "UP030",  # unnecessary-positional-str-format-indices
+ "SIM102",  # collapsible-if
+ "SIM115",  # open-file-without-context-manager
+ "SIM118",  # in-dict-keys
+ "W605",  # invalid-escape-sequence
+ "SIM103",  # needless-bool
+ "RUF059",  # unused-unpacked-variable
+ "F841",  # unused-variable
+ "B006",  # mutable-parameter-default
+ "F401",  # unused-import
+ "UP012",  # unnecessary-encode-utf8
+ "UP004",  # useless-object-inheritance
+ "PERF102",  # incorrect-dict-iterator
+ "PLR0402",  # manual-from-import
+ "UP045",  # non-pep604-annotation-optional
+ "S110",  # try-except-pass
+ "UP039",  # unnecessary-class-parentheses
+ "C408",  # unnecessary-collection-call
+ "PIE790",  # unnecessary-placeholder
+ "PLR2044",  # empty-comment
+ "UP034",  # extraneous-parentheses
+ "PERF402",  # manual-list-copy
+ "PLR1704",  # redefined-parameter-from-local
+ "UP008",  # redundant-super-arguments
+ "PLW1510",  # subprocess-run-without-check
+ "UP010",  # unnecessary-future-import
+ "C405",  # unnecessary-literal-set
+ "UP026",  # deprecated-mock-import
+ "RUF010",  # explicit-f-string-type-conversion
+ "PLW0602",  # global-variable-not-assigned
+ "SIM113",  # manual-loop-counter
+ "SIM117",  # multiple-with-statements
+ "SIM201",  # negate-equal-op
+ "UP024",  # os-error-alias
+ "FURB129",  # readlines-in-for
+ "UP029",  # unnecessary-builtin-import
+ "C402",  # unnecessary-generator-dict
+ "PLR1711",  # useless-return
+]
+
+unfixable = ["RUF100", "T20"]
+
+# Allow unused variables when underscore-prefixed.
+dummy-variable-rgx = "^(_+|(_+[a-zA-Z0-9_]*[a-zA-Z0-9]+?))$"
+
+allowed-confusables = ["’", "`", "´"]
+
+task-tags = ["TODO", "FIXME"]
+
+[tool.ruff.lint.flake8-builtins]
+builtins-ignorelist = ["copyright", "license", "object", "exit", "quit", "credits"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 15
+
+[tool.ruff.format]
+quote-style = "single"  # https://github.com/astral-sh/ruff/issues/7525
+
+[tool.ruff.lint.flake8-quotes]
+docstring-quotes = "double"
+multiline-quotes = "double"
+inline-quotes = "single"
+
+[tool.ruff.lint.flake8-unused-arguments]
+ignore-variadic-names = true
+
+[tool.ruff.lint.flake8-pytest-style]
+parametrize-names-type = "csv"
+
+[tool.ruff.lint.flake8-annotations]
+ignore-fully-untyped = true
+
+[tool.ruff.lint.ruff]
+parenthesize-tuple-in-subscript = true
+
+[tool.ruff.lint.flake8-copyright]
+notice-rgx = "(?:Copyright(?:\\s+\\(C\\)|:)?|SPDX-FileCopyrightText:)\\s+([0-9, -]+)\\s+(?:by|Univention\\s+GmbH)"
+min-file-size = 2
+
+[tool.ruff.lint.isort]
+combine-as-imports = true
+#filter-files = true
+#force-grid-wrap = false
+known-first-party = ["ucsschool", "univention"]
+known-third-party = ["apt", "apt_pkg", "atexit", "bzrlib", "cherrypy", "concurrent", "Crypto", "cryptography", "daemon", "debian", "defusedxml", "genshi", "OpenSSL", "PAM", "pexpect", "PIL", "pyasn1", "PyQt4", "saml2", "StringIO", "sqlalchemy", "tornado", "yattag", "colorlog", "commands", "cups", "dateutil", "dns", "DNS", "ipaddr", "lazy_object_proxy", "ldap", "ldb", "ldif", "magic", "mock", "netifaces", "notifier", "psutil", "pycurl", "pytest", "pytz", "requests", "samba", "six", "smbpasswd", "tdb", "urllib3", "urlparse", "utils"]
+known-local-folder = ["listener", "adconnector", "appcentertest", "appcenteruninstalltest", "dockertest", "s4connector", "dnstests", "grep_traceback", "essential", "samltest", "ldap_glue", "ldap_glue_s4", "quota_test", "quota_cache", "umc"]
+# https://github.com/astral-sh/ruff/issues/2600 :
+#multi-line-output = 5
+#include-trailing-comma = true
+lines-after-imports = 2
+#skip = "doc/doc-common/,base/univention-system-setup/tests,services/univention-ldb-modules,packaging/ucslint/testframework"
+#skip-glob = "venv/*"
