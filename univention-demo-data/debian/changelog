@@ -1,3 +1,15 @@
+univention-demo-data (2.2.0-1) unstable; urgency=medium
+
+  * chore: replace the FreeDigitalPhotos.net profile pictures with new CC0-1.0
+    avatars and add a picture for oliver
+    (Issue https://git.knut.univention.de/univention/dev/nubus-for-k8s/demo/-/work_items/2)
+  * chore: convert debian/copyright to DEP-5 and declare the image licenses
+    (Issue https://git.knut.univention.de/univention/dev/nubus-for-k8s/demo/-/work_items/2)
+  * chore: disable build-time ucslint in debian/rules; findings come from the
+    separate ucslint CI job (MR !89)
+
+ -- Ingo Steuwer <steuwer@univention.de>  Thu, 17 Dec 2026 13:48:47 +0000
+
 univention-demo-data (2.1.0-1) unstable; urgency=low
 
   * ported for UCS 4.3 Issue #10081
