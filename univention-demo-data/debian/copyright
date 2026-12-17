@@ -30,9 +30,11 @@ License: AGPL-3.0-only
 
 Files: images/*.jpg
 Copyright: 2026 Univention GmbH
+Comment: Demo user avatars created in December 2026 by Univention
+ with ChatGPT (OpenAI) image generation. They depict fictional people.
 License: CC0-1.0
  Demo user avatars created in December 2026 by Univention
  with ChatGPT (OpenAI) image generation and dedicated to the
- public domain under CC0 1.0 Universal. They depict fictional people.
+ public domain under CC0 1.0 Universal.
  On Debian systems, the full text of the CC0 1.0 Universal license can be
  found in /usr/share/common-licenses/CC0-1.0.

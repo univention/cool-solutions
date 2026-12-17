@@ -30,6 +30,7 @@ License: AGPL-3.0-only
 
 Files: nextcloud.schema
 Copyright: 2017 Arthur Schiwon <blizzz@arthur-schiwon.de>
+Comment: Nextcloud LDAP schema.
 License: AGPL-3.0-or-later
  This program is free software: you can redistribute it and/or modify
  it under the terms of the GNU Affero General Public License as
