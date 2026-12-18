@@ -36,11 +36,10 @@ joinscript_init
 
 
 
-eval $(ucr shell)
+eval "$(ucr shell ldap/base)"
 udm container/ou create "$@" --ignore_exists --set name=univention-demo-data --set description="Parent container for univention-demo-data" --set groupPath="1"
 udm container/ou create "$@" --ignore_exists --position "ou=univention-demo-data,"$ldap_base"" --set name=People --set description="Employees of this company" --set groupPath="1"
 udm container/ou create "$@" --ignore_exists --position "ou=univention-demo-data,"$ldap_base"" --set name=Departments --set description="Ressources of this company organized by department"
-udm mail/domain create "$@" --ignore_exists --position="cn=domain,cn=mail,ou=univention-demo-data,"$ldap_base"" --set name=""$domainname""
 udm container/ou create "$@" --ignore_exist --position "ou=People,ou=univention-demo-data,"$ldap_base"" --set name="Berlin" --set userPath="1" --set groupPath="1"
 udm users/user create "$@" --position "ou=Berlin,ou=People,ou=univention-demo-data,"$ldap_base"" --set "username"="karl" --set "description"="Karl Klampfer - Verkauf Hardware Berlin" --set "password"="univention" --set "firstname"="Karl" --set "lastname"="Klampfer" --set "organisation"="Broton Berlin" --set "jpegPhoto"="$(cat /usr/share/univention-demo-data/images/karl.klampfer.jpg|base64)" --set "employeeType"="Verkauf" --set "phone"="501" --set "roomNumber"="0815" --set "departmentNumber"="Hardware" --set "city"="Berlin" --set "employeeNumber"="10024"
 udm groups/group create "$@" --ignore_exist --position "ou=People,ou=univention-demo-data,"$ldap_base"" --set name="users office Berlin"
