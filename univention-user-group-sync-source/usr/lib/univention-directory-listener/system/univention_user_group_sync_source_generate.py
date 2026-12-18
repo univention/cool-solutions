@@ -4,7 +4,7 @@
 """user group sync source
     listener module"""
 #
-# Copyright 2013-2025 Univention GmbH
+# Copyright 2013-2026 Univention GmbH
 #
 # http://www.univention.de/
 #

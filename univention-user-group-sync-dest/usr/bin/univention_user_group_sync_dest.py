@@ -4,7 +4,7 @@
 """user group sync dest
     data import program"""
 #
-# Copyright 2013-2025 Univention GmbH
+# Copyright 2013-2026 Univention GmbH
 #
 # https://www.univention.de/
 #

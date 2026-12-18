@@ -47,7 +47,7 @@ SPDX-FileCopyrightText = "2026 Univention GmbH"
 path = "univention-guacamole-ldap-connection/**"
 precedence = "override"
 SPDX-License-Identifier = "AGPL-3.0-only"
-SPDX-FileCopyrightText = "2017-2018 Univention GmbH"
+SPDX-FileCopyrightText = "2017-2026 Univention GmbH"
 
 [[annotations]]
 path = [ "univention-guacamole-ldap-connection/usr/share/guacamole/guacamole-auth-ldap-0.9.13-incubating.jar", "univention-guacamole-ldap-connection/usr/share/guacamole/start.sh", "univention-guacamole-ldap-connection/var/lib/univention-ldap/local-schema/guacConfigGroup.schema",]
@@ -59,19 +59,19 @@ SPDX-FileCopyrightText = "The Apache Software Foundation"
 path = "univention-homedir-autocreate/**"
 precedence = "override"
 SPDX-License-Identifier = "AGPL-3.0-only"
-SPDX-FileCopyrightText = "2009-2025 Univention GmbH"
+SPDX-FileCopyrightText = "2009-2026 Univention GmbH"
 
 [[annotations]]
 path = "univention-homedir-autocreate/debian/univention-homedir-autocreate.postinst"
 precedence = "override"
 SPDX-License-Identifier = "GPL-2.0-only"
-SPDX-FileCopyrightText = "2023-2025 Univention GmbH"
+SPDX-FileCopyrightText = "2023-2026 Univention GmbH"
 
 [[annotations]]
 path = "univention-ldap-restore/**"
 precedence = "override"
 SPDX-License-Identifier = "AGPL-3.0-only"
-SPDX-FileCopyrightText = "2018-2022 Univention GmbH"
+SPDX-FileCopyrightText = "2018-2026 Univention GmbH"
 
 [[annotations]]
 path = "univention-ldap-restore/modules/urllib2_ssl.py"
@@ -83,25 +83,25 @@ SPDX-FileCopyrightText = "2013 Python Software Foundation"
 path = "univention-lusd/**"
 precedence = "override"
 SPDX-License-Identifier = "AGPL-3.0-only"
-SPDX-FileCopyrightText = "2022-2025 Univention GmbH"
+SPDX-FileCopyrightText = "2022-2026 Univention GmbH"
 
 [[annotations]]
 path = "univention-moodle-group/**"
 precedence = "override"
 SPDX-License-Identifier = "AGPL-3.0-only"
-SPDX-FileCopyrightText = "2022-2023 Univention GmbH"
+SPDX-FileCopyrightText = "2022-2026 Univention GmbH"
 
 [[annotations]]
 path = "univention-munin/**"
 precedence = "override"
 SPDX-License-Identifier = "AGPL-3.0-only"
-SPDX-FileCopyrightText = "2015-2023 Univention GmbH"
+SPDX-FileCopyrightText = "2015-2026 Univention GmbH"
 
 [[annotations]]
 path = "univention-nextcloud-groupfolders-sync/**"
 precedence = "override"
 SPDX-License-Identifier = "AGPL-3.0-only"
-SPDX-FileCopyrightText = "2020 Univention GmbH"
+SPDX-FileCopyrightText = "2020-2026 Univention GmbH"
 
 [[annotations]]
 path = "univention-nextcloud-groupfolders-sync/modules/urllib2_ssl.py"
@@ -119,7 +119,7 @@ SPDX-FileCopyrightText = "2023-2026 Univention GmbH"
 path = "univention-nextcloud-schema/**"
 precedence = "override"
 SPDX-License-Identifier = "AGPL-3.0-only"
-SPDX-FileCopyrightText = "2024-2025 Univention GmbH"
+SPDX-FileCopyrightText = "2024-2026 Univention GmbH"
 
 [[annotations]]
 path = "univention-nextcloud-schema/nextcloud.schema"
@@ -131,13 +131,13 @@ SPDX-FileCopyrightText = "2017 Arthur Schiwon <blizzz@arthur-schiwon.de>"
 path = "univention-printer-assignment/**"
 precedence = "override"
 SPDX-License-Identifier = "AGPL-3.0-only"
-SPDX-FileCopyrightText = "2007-2025 Univention GmbH"
+SPDX-FileCopyrightText = "2007-2026 Univention GmbH"
 
 [[annotations]]
 path = "univention-ro-wo-group-dirs/**"
 precedence = "override"
 SPDX-License-Identifier = "AGPL-3.0-only"
-SPDX-FileCopyrightText = "2019-2023 Univention GmbH"
+SPDX-FileCopyrightText = "2019-2026 Univention GmbH"
 
 [[annotations]]
 path = "univention-sanis/**"
@@ -149,54 +149,54 @@ SPDX-FileCopyrightText = "2023-2026 Univention GmbH"
 path = "univention-set-samba4-profile-path/**"
 precedence = "override"
 SPDX-License-Identifier = "AGPL-3.0-only"
-SPDX-FileCopyrightText = "2012-2018 Univention GmbH"
+SPDX-FileCopyrightText = "2012-2026 Univention GmbH"
 
 [[annotations]]
 path = "univention-ssh-key-sync/**"
 precedence = "override"
 SPDX-License-Identifier = "AGPL-3.0-only"
-SPDX-FileCopyrightText = "2023-2025 Univention GmbH"
+SPDX-FileCopyrightText = "2023-2026 Univention GmbH"
 
 [[annotations]]
 path = "univention-sudo-ldap-host/**"
 precedence = "override"
 SPDX-License-Identifier = "AGPL-3.0-only"
-SPDX-FileCopyrightText = "2013-2025 Univention GmbH"
+SPDX-FileCopyrightText = "2013-2026 Univention GmbH"
 
 [[annotations]]
 path = "univention-sudo-ldap-server/**"
 precedence = "override"
 SPDX-License-Identifier = "AGPL-3.0-only"
-SPDX-FileCopyrightText = "2013-2025 Univention GmbH"
+SPDX-FileCopyrightText = "2013-2026 Univention GmbH"
 
 [[annotations]]
 path = "univention-user-group-sync-dest/**"
 precedence = "override"
 SPDX-License-Identifier = "AGPL-3.0-only"
-SPDX-FileCopyrightText = "2013-2025 Univention GmbH"
+SPDX-FileCopyrightText = "2013-2026 Univention GmbH"
 
 [[annotations]]
 path = "univention-user-group-sync-source/**"
 precedence = "override"
 SPDX-License-Identifier = "AGPL-3.0-only"
-SPDX-FileCopyrightText = "2013-2025 Univention GmbH"
+SPDX-FileCopyrightText = "2013-2026 Univention GmbH"
 
 [[annotations]]
 path = "univention-user-group-sync-source/var/lib/univention-ldap/local-schema/univentionUserGroupSyncEnabled.schema"
 precedence = "override"
 SPDX-License-Identifier = "Apache-2.0"
-SPDX-FileCopyrightText = "2013-2025 Univention GmbH"
+SPDX-FileCopyrightText = "2013-2026 Univention GmbH"
 
 [[annotations]]
 path = "univention-usercert/**"
 precedence = "override"
 SPDX-License-Identifier = "AGPL-3.0-only"
-SPDX-FileCopyrightText = "2009-2025 Univention GmbH"
+SPDX-FileCopyrightText = "2009-2026 Univention GmbH"
 
 [[annotations]]
 path = "univention-usercert/manageusercertificate.py"
 precedence = "override"
 SPDX-License-Identifier = "GPL-2.0-only"
-SPDX-FileCopyrightText = "2004-2025 Univention GmbH"
+SPDX-FileCopyrightText = "2004-2026 Univention GmbH"
 
 ## END AUTOMATIC GENERATED COPYRIGHT INFORMATION

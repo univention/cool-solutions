@@ -3,7 +3,7 @@
 # Univention Nextcloud Samba share configuration
 # listener module
 
-# SPDX-FileCopyrightText: 2018-2025 Univention GmbH
+# SPDX-FileCopyrightText: 2018-2026 Univention GmbH
 # SPDX-License-Identifier: AGPL-3.0-only
 
 from typing import Dict, List, Optional

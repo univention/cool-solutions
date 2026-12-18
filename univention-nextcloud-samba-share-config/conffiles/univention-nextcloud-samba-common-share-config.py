@@ -4,7 +4,7 @@
 # Univention Nextcloud Samba share configuration
 # UCR hook
 #
-# Copyright 2018-2025 Univention GmbH
+# Copyright 2018-2026 Univention GmbH
 #
 # https://www.univention.de/
 #

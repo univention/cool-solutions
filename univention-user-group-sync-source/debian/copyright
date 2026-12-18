@@ -4,7 +4,7 @@ Upstream-Contact: <package@univention.de>
 Source: https://updates.software-univention.de/
 
 Files: *
-Copyright: 2013-2025 Univention GmbH
+Copyright: 2013-2026 Univention GmbH
 License: AGPL-3.0-only
  The source code of the software contained in this package
  as well as the source package itself are made available
@@ -29,7 +29,7 @@ License: AGPL-3.0-only
  <https://www.gnu.org/licenses/>.
 
 Files: var/lib/univention-ldap/local-schema/univentionUserGroupSyncEnabled.schema
-Copyright: 2013-2025 Univention GmbH
+Copyright: 2013-2026 Univention GmbH
 Comment: Univention schema derived from the Apache-2.0-licensed Guacamole
  schema and retaining its Apache-2.0 header.
 License: Apache-2.0

@@ -1,7 +1,7 @@
 #!/usr/bin/python3
 # -*- coding: utf-8 -*-
 #
-# Copyright 2004-2025 Univention GmbH
+# Copyright 2004-2026 Univention GmbH
 #
 # http://www.univention.de/
 #
