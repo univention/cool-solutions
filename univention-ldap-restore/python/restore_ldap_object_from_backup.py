@@ -1,7 +1,7 @@
 #!/usr/bin/python3
 # -*- coding: utf-8 -*-
 #
-# Copyright 2018-2022 Univention GmbH
+# Copyright 2018-2026 Univention GmbH
 #
 # https://www.univention.de/
 #
@@ -32,14 +32,15 @@ import argparse
 import gzip
 import pprint
 
+from ldap.filter import escape_filter_chars
+from ldap.modlist import addModlist, modifyModlist
+from ldif import LDIFParser
+
 import univention.admin.config
 import univention.admin.modules
 import univention.admin.objects
 import univention.admin.uldap
 import univention.config_registry
-from ldap.filter import escape_filter_chars
-from ldap.modlist import addModlist, modifyModlist
-from ldif import LDIFParser
 
 
 def my_pretty_print(obj, indent=2):

@@ -44,10 +44,11 @@ import stat
 import subprocess
 from urllib import request
 
-from sanis_models import (Codes, Klassen, Kontext, Mitglieder, Organisation,
-                          Person)
+from sanis_models import Codes, Klassen, Kontext, Mitglieder, Organisation, Person
 from sanis_tools import iterStore
+
 from univention.config_registry import ConfigRegistry
+
 
 # ucs-school-import/modules/ucsschool/importer/utils/constants.py
 MAX_LEGAL_GUARDIANS = 4

@@ -1,7 +1,7 @@
-# SPDX-FileCopyrightText: 2024-2025 Univention GmbH
+# SPDX-FileCopyrightText: 2024-2026 Univention GmbH
 # SPDX-License-Identifier: AGPL-3.0-only
 
-from univention.admin.syntax import select, UDM_Objects
+from univention.admin.syntax import UDM_Objects, select
 
 
 class UniventionPrinterSyntax(UDM_Objects):

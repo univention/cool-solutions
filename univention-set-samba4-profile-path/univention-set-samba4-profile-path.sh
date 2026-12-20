@@ -2,7 +2,7 @@
 #
 # Univention set samba4 profile
 #
-# Copyright 2009-2018 Univention GmbH
+# Copyright 2009-2026 Univention GmbH
 #
 # http://www.univention.de/
 #

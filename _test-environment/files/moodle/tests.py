@@ -28,9 +28,10 @@
 #/usr/share/common-licenses/AGPL-3; if not, see
 #<http://www.gnu.org/licenses/>.
 
+import ssl
+
 import pytest
 from urllib2 import urlopen
-import ssl
 
 
 @pytest.fixture()

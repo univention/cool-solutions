@@ -10,7 +10,7 @@ repos:
 
   # GENERAL
   - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v5.0.0
+    rev: v6.0.0
     hooks:
       - id: check-added-large-files
       - id: check-json
@@ -25,6 +25,42 @@ repos:
     hooks:
       - id: missing-executable-flag-for-python-file
       - id: missing-executable-flag-for-shell-file
+  # REUSE / Copyright
+  - repo: https://git.knut.univention.de/univention/infrastructure/pre-commit-hooks/pre-commit-copyright
+    rev: 0.2.1
+    hooks:
+      - id: update-copyright-year
+        args: ["-y", "2026"]
+        stages: [ manual ]
+      - id: reuse-toml-dry-run
+      - id: reuse-toml
+        stages: [ manual ]
+  - repo: https://github.com/fsfe/reuse-tool
+    rev: v6.3.0
+    hooks:
+      - id: reuse
+        alias: reuse-annotate
+        name: "reuse annotate"
+        args: [
+            "annotate",
+            "-c", "Univention GmbH",
+            "-l", "AGPL-3.0-only",
+            "--template", "univention",
+            "--skip-unrecognised",
+            "--skip-existing", # or "--merge-copyrights" but it breaks
+            "--skip-global",
+        ]
+        pass_filenames: true
+        description: "Annotate all unlicensed files as AGPL-3.0-only with Univention GmbH copyright"
+        stages: [ manual ]
+        # ignoring __init__.py due to https://github.com/fsfe/reuse-tool/issues/1179
+        <<: &common
+          exclude: "^.*__init__.py$"
+      - id: reuse
+        alias: reuse-lint
+        stages: [ manual ]
+      - id: reuse-lint-file
+        <<: *common
 
   # DEBIAN
   - repo: https://git.knut.univention.de/univention/infrastructure/pre-commit-debian.git
@@ -34,13 +70,13 @@ repos:
       - id: debian-changelog
   # BASH
   - repo: https://github.com/koalaman/shellcheck-precommit
-    rev: v0.10.0
+    rev: v0.12.0
     hooks:
       - id: shellcheck
         stages: [manual]
         # args: ["--severity=warning"]  # Optionally only show errors and warnings
   - repo: https://github.com/scop/pre-commit-shfmt
-    rev: v3.11.0-1
+    rev: v3.15.0-1
     hooks:
       # Choose one of:
       - id: shfmt         # prebuilt upstream executable
@@ -50,30 +86,32 @@ repos:
 
   # PYTHON
   - repo: https://git.knut.univention.de/univention/infrastructure/pre-commit-ucr
-    rev: '0.1.7'
+    rev: 0.1.7
     hooks:
       - id: ucr-flake8
-        additional_dependencies: ["flake8==5.0.4"]
+        additional_dependencies: ["flake8==7.5.0", "Flake8-pyproject"]
       - id: ucr-ruff
-        additional_dependencies: ["ruff==0.14.0"]
+        additional_dependencies: ["ruff==0.17.7"]
       - id: ucr-autopep8
         additional_dependencies: ["autopep8<=2.0.2"]
         stages: [manual]
       - id: ucr-ruff-fix
-        additional_dependencies: ["ruff==0.14.0"]
+        additional_dependencies: ["ruff==0.17.7"]
         stages: [manual]
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: 'v0.14.0'
+    rev: v0.17.7
     hooks:
-      - id: ruff
+      - id: ruff-check
+        alias: "ruff"
+      - id: ruff-check
         alias: "ruff-fix"
         stages: [manual]
         args: ["--fix", "--unsafe-fixes"]
-      - id: ruff
+      - id: ruff-check
         alias: "ruff-statistics"
         stages: [manual]
         args: ["--statistics"]
-      - id: ruff
+      - id: ruff-check
         alias: "ruff-select"
         stages: [manual]
         args: ["--select", "CPY001"]
@@ -85,7 +123,7 @@ repos:
         stages: [manual]
         args: ["--check"]
   - repo: https://github.com/pycqa/isort
-    rev: 6.0.1
+    rev: 10.0.0b3
     hooks:
       - id: isort
         entry: isort -c
@@ -93,8 +131,8 @@ repos:
         alias: "isort-fix"
         stages: [manual]
         entry: isort
-  - repo: https://github.com/pre-commit/mirrors-autopep8
-    rev: v2.0.4
+  - repo: https://github.com/hhatto/autopep8
+    rev: v2.3.2
     hooks:
       - id: autopep8
         args: ["-d"]

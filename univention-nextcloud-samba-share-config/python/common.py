@@ -37,10 +37,13 @@ import subprocess
 import time
 from typing import List
 
-import listener
 from ldap.dn import str2dn
 from ldap.filter import filter_format
+
 from univention.config_registry import ucr
+
+import listener
+
 
 # Child of the high-level listener root logger, so messages are forwarded to
 # the listener log the same way the modules' self.logger is.

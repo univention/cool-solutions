@@ -1,7 +1,7 @@
 #!/usr/bin/python3
 # -*- coding: utf-8 -*-
 #
-# Copyright 2004-2025 Univention GmbH
+# Copyright 2004-2026 Univention GmbH
 #
 # http://www.univention.de/
 #
@@ -32,6 +32,7 @@ import univention.admin.filter
 import univention.admin.handlers
 import univention.admin.syntax
 from univention.admin.layout import Group, Tab
+
 
 translation = univention.admin.localization.translation(
     "univention.admin.handlers.sudo.rule"

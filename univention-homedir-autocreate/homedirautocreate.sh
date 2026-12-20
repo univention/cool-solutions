@@ -5,7 +5,7 @@
 # Univention homedir autocreation
 #  listener module
 #
-# Copyright 2023-2025 Univention GmbH
+# Copyright 2023-2026 Univention GmbH
 #
 # https://www.univention.de/
 #

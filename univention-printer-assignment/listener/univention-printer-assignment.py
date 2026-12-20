@@ -3,7 +3,7 @@
 # univention-printer-assignment
 #  listener module
 #
-# Copyright 2013-2025 Univention GmbH
+# Copyright 2013-2026 Univention GmbH
 #
 # http://www.univention.de/
 #
@@ -36,9 +36,11 @@ import re
 import subprocess
 from builtins import str
 
-import listener
 import univention.config_registry
 import univention.debug as ud
+
+import listener
+
 
 __package__=''  # workaround for PEP 366
 

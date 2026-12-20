@@ -15,5 +15,4 @@ Architecture: all
 Depends:
  ${misc:Depends},
  ${shlibs:Depends},
-Description: Demo data provied by the "Deutsche Wolke"
- Demo data provided by the "Deutsche Wolke" and images by freedigitalphotos.net
+Description: Demo data

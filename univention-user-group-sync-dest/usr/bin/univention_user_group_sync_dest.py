@@ -4,7 +4,7 @@
 """user group sync dest
     data import program"""
 #
-# Copyright 2013-2025 Univention GmbH
+# Copyright 2013-2026 Univention GmbH
 #
 # https://www.univention.de/
 #
@@ -43,14 +43,16 @@ from typing import Dict, List, Set, Tuple
 
 import ldap
 import ldap.filter
+from ldap.dn import dn2str, str2dn
+
 import univention.admin.config as config
 import univention.admin.modules as udm
 import univention.admin.objects
 import univention.admin.uldap
 import univention.config_registry
-from ldap.dn import dn2str, str2dn
-from univention.udm.exceptions import CreateError, ModifyError, DeleteError
-from univention.admin.uexceptions import valueInvalidSyntax, valueError
+from univention.admin.uexceptions import valueError, valueInvalidSyntax
+from univention.udm.exceptions import CreateError, DeleteError, ModifyError
+
 
 DB_PATH = '/var/lib/univention-user-group-sync'
 DB_ENTRY_FORMAT = re.compile('^[0-9]{11}[.][0-9]{7}$')

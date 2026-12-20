@@ -4,7 +4,7 @@
 # Univention homedir autocreation
 #  listener module
 #
-# Copyright 2009-2025 Univention GmbH
+# Copyright 2009-2026 Univention GmbH
 #
 # https://www.univention.de/
 #
@@ -34,9 +34,11 @@
 import os
 import re
 
-import listener
 import univention.debug as ud
 from univention.config_registry import ucr
+
+import listener
+
 
 name = "homedir-autocreate"
 description = "Generate homedir on usercreation"

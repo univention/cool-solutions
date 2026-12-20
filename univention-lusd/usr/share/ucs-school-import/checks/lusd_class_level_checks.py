@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 #
-# SPDX-FileCopyrightText: 2022-2025 Univention GmbH
+# SPDX-FileCopyrightText: 2022-2026 Univention GmbH
 # SPDX-License-Identifier: AGPL-3.0-only
 
 """
@@ -8,6 +8,7 @@ Configuration checks for class_level in LUSD import.
 """
 
 import re
+
 from ucsschool.importer.exceptions import InitialisationError
 from ucsschool.importer.utils.configuration_checks import ConfigurationChecks
 

@@ -1,22 +1,22 @@
 # -*- coding: utf-8 -*-
 #
-# SPDX-FileCopyrightText: 2022-2025 Univention GmbH
+# SPDX-FileCopyrightText: 2022-2026 Univention GmbH
 # SPDX-License-Identifier: AGPL-3.0-only
 
 """
 XML reader for importing users.
 """
 
-import re
 import base64
-import xmltodict
+import re
+
 import gnupg
+import xmltodict
+
+from ucsschool.importer.exceptions import UcsSchoolImportError, UcsSchoolImportFatalError
 from ucsschool.importer.models.import_user import ImportUser
-from ucsschool.importer.exceptions import (
-    UcsSchoolImportError,
-    UcsSchoolImportFatalError,
-)
 from ucsschool.importer.reader.http_api_csv_reader import HttpApiCsvReader
+
 
 try:
     from typing import Dict

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 #
-# Copyright 2017-2023 Univention GmbH
+# Copyright 2017-2026 Univention GmbH
 #
 # https://www.univention.de/
 #
@@ -28,6 +28,7 @@
 #
 
 from __future__ import absolute_import
+
 from univention.listener import ListenerModuleHandler
 
 

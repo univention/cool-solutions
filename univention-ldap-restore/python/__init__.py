@@ -1,7 +1,7 @@
 #!/usr/bin/python3
 # -*- coding: utf-8 -*-
 #
-# Copyright 2018-2022 Univention GmbH
+# Copyright 2018-2026 Univention GmbH
 #
 # https://www.univention.de/
 #
@@ -30,6 +30,7 @@
 
 import argparse
 import sys
+
 import univention.config_registry
 
 from .restore_ldap_object_from_backup import MyRestore

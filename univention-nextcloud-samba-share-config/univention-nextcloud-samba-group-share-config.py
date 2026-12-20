@@ -3,13 +3,14 @@
 # Univention Nextcloud Samba share configuration
 # listener module
 
-# SPDX-FileCopyrightText: 2018-2025 Univention GmbH
-# SPDX-License-Identifier: AGPL-3.0-only <https://www.gnu.org/licenses/>.
+# SPDX-FileCopyrightText: 2018-2026 Univention GmbH
+# SPDX-License-Identifier: AGPL-3.0-only
 
 import contextlib
 from typing import Dict, List, Optional  # noqa: F811
 
 import ldap.dn
+
 from univention.config_registry import ucr
 from univention.listener import ListenerModuleHandler
 from univention.nextcloud_samba import common

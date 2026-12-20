@@ -4,7 +4,7 @@
 #
 # small and ugly test script
 #
-# Copyright 2013-2025 Univention GmbH
+# Copyright 2013-2026 Univention GmbH
 #
 # http://www.univention.de/
 #
@@ -115,7 +115,7 @@ test_modify_user () {
 
 	create_user "$NAME"
 	force_sync
-	
+
 	modify_udm_object users/user "uid=$NAME,cn=users,$ldap_base" set lastname "$NEW_NAME"
 	force_sync
 
@@ -200,7 +200,7 @@ cleanup () {
 
 end_tests () {
 	cleanup
-	
+
 	ssh -O exit -S "$CONTROL" "$ldap_sync_destination"
 	if [ $? -ne 0 ]; then
         echo "Error: Unable to close SSH session, killing the process."

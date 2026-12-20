@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 #
-# Copyright 2020 Univention GmbH
+# Copyright 2020-2026 Univention GmbH
 #
 # https://www.univention.de/
 #
@@ -29,9 +29,11 @@
 
 __package__ = ""  # workaround for PEP 366
 import subprocess
-import listener
 
 import univention.debug as ud
+
+import listener
+
 
 name = "univention-nextcloud-groupfolders-sync"
 description = "creates and removes folders from nextcloud when adding/removing claases or working groups in schools"

@@ -4,7 +4,7 @@
 # Univention SSL
 #  listener ssl module for user certificates
 #
-# Copyright (C) 2004-2025 Univention GmbH
+# Copyright (C) 2004-2026 Univention GmbH
 #
 # http://www.univention.de/
 #
@@ -31,17 +31,20 @@
 
 from __future__ import absolute_import
 
-import listener
-import univention.debug as ud
+import copy
+import os
+import pickle
+import subprocess
+from pipes import quote
+
+import ldap
+
 import univention.config_registry
+import univention.debug as ud
 import univention.uldap
 
-import os
-import subprocess
-import ldap
-import copy
-import pickle
-from pipes import quote
+import listener
+
 
 FN_CACHE = '/var/cache/univention-usercert/univention-usercert.pickle'
 

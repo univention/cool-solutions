@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2018-2026 Univention GmbH
-# SPDX-License-Identifier: AGPL-3.0-only <https://www.gnu.org/licenses/>.
+# SPDX-License-Identifier: AGPL-3.0-only
 
 from typing import Dict, List, Optional
 
 import ldap.dn
+
 import univention.nextcloud_samba.common as common
 from univention.listener import ListenerModuleHandler
 

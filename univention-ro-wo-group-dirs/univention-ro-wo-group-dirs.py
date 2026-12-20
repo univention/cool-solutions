@@ -4,7 +4,7 @@
 # univention-ro-wo-group-dirs
 # Create Abgabe and Lernmaterial directories in class and workgroup shares
 #
-# Copyright 2019-2023 Univention GmbH
+# Copyright 2019-2026 Univention GmbH
 #
 # https://www.univention.de/
 #
@@ -39,6 +39,7 @@ import time
 import univention.admin.uldap
 from univention.config_registry import ConfigRegistry
 from univention.config_registry.frontend import ucr_update
+
 
 ucr = ConfigRegistry()
 ucr.load()

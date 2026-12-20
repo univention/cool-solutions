@@ -4,7 +4,7 @@
 # Univention App Center
 #  univention-app
 #
-# Copyright 2020 Univention GmbH
+# Copyright 2020-2026 Univention GmbH
 #
 # https://www.univention.de/
 #
@@ -35,6 +35,7 @@ import logging
 from argparse import ArgumentParser
 
 import requests
+
 from univention.config_registry import ConfigRegistry
 
 
@@ -112,7 +113,7 @@ class NextCloudGroupFolderSync(object):
 		if fid:
 			self.nc_request('apps/groupfolders/folders/{}'.format(fid), 'delete')
 		else:
-			self.logger.warn('share_delete: folder {} not found'.format(name))
+			self.logger.warning('share_delete: folder {} not found'.format(name))
 
 	def get_args(self):
 		nc_base_uri = self.ucr.get('nextcloud/groupfolders/sync/base_uri', 'https://{}.{}/nextcloud/'.format(self.ucr.get('hostname'), self.ucr.get('domainname')))
@@ -145,7 +146,7 @@ class NextCloudGroupFolderSync(object):
 		if self.args.level == 'error':
 			level = logging.ERROR
 		if self.args.level == 'warn':
-			level = logging.WARN
+			level = logging.WARNING
 		if self.args.level == 'info':
 			level = logging.INFO
 		if self.args.level == 'debug':

@@ -9,7 +9,7 @@ Description[de]=Pfad zum VBScript-Template, welches für die Generierung der rec
 Description[en]=Path to the VBScript template that is used to generate hostspecific logon scripts (Default: /usr/share/univention-printer-assignment/printer-assignment-template.vbs)
 Type=str
 Categories=service-cups
-  
+
 [printer/assignment/netlogon/path]
 Description[de]=Verzeichnis, in dem die Logon-Skripte abgelegt werden. Falls ein relativer Pfad angegeben wird, wird er relativ auf den Pfad der Standard-Netlogon-Verzeichnisse angewendet. Bei der Angabe eines absoluten Pfades wird dieser direkt verwendet. (Default: printerassignment)
 Description[en]=Directory in which the logon scripts will be created. If a relative path is specified, the given path is used relative to the default netlogon directories. If a absolute path is specified, this path will be used. (Default: printerassignment)
@@ -27,7 +27,7 @@ Description[de]=Ist der Wert auf 'yes' gesetzt, werden bereits verknüpfte Netwe
 Description[en]=If set to yes, already assigned network printers will be disconnected on the windows client prior to the assignment of new printers. Please note that any changes to the default printer made by the user will be lost if the removal has been activated (Default: no)
 Type=str
 Categories=service-cups
-  
+
 [printer/assignment/vbs/debug]
 Description[de]=Ist der Wert auf 'yes' gesetzt, werden während der Ausführung der VBScript-Datei Popup-Fenster mit Debug-Meldungen angezeigt (Default: no)
 Description[en]=If set to yes, the VBScript script displays popup messages during printer assignment for debugging purposes (Default: no)

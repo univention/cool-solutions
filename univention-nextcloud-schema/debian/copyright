@@ -4,7 +4,7 @@ Upstream-Contact: <package@univention.de>
 Source: https://updates.software-univention.de/
 
 Files: *
-Copyright: 2024-2025 Univention GmbH
+Copyright: 2024-2026 Univention GmbH
 License: AGPL-3.0-only
  The source code of the software contained in this package
  as well as the source package itself are made available
@@ -30,6 +30,7 @@ License: AGPL-3.0-only
 
 Files: nextcloud.schema
 Copyright: 2017 Arthur Schiwon <blizzz@arthur-schiwon.de>
+Comment: Nextcloud LDAP schema.
 License: AGPL-3.0-or-later
  This program is free software: you can redistribute it and/or modify
  it under the terms of the GNU Affero General Public License as

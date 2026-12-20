@@ -1,7 +1,7 @@
 #!/bin/sh
 # Univention demo data join script
 #
-# Copyright 2014-2018 Univention GmbH
+# Copyright 2014-2026 Univention GmbH
 #
 # http://www.univention.de/
 #
@@ -28,7 +28,7 @@
 # /usr/share/common-licenses/AGPL-3; if not, see
 # <http://www.gnu.org/licenses/>.
 
-VERSION=4
+VERSION=5
 
 . /usr/share/univention-join/joinscripthelper.lib
 
@@ -36,11 +36,10 @@ joinscript_init
 
 
 
-eval $(ucr shell)
+eval "$(ucr shell ldap/base)"
 udm container/ou create "$@" --ignore_exists --set name=univention-demo-data --set description="Parent container for univention-demo-data" --set groupPath="1"
 udm container/ou create "$@" --ignore_exists --position "ou=univention-demo-data,"$ldap_base"" --set name=People --set description="Employees of this company" --set groupPath="1"
 udm container/ou create "$@" --ignore_exists --position "ou=univention-demo-data,"$ldap_base"" --set name=Departments --set description="Ressources of this company organized by department"
-udm mail/domain create "$@" --ignore_exists --position="cn=domain,cn=mail,ou=univention-demo-data,"$ldap_base"" --set name=""$domainname""
 udm container/ou create "$@" --ignore_exist --position "ou=People,ou=univention-demo-data,"$ldap_base"" --set name="Berlin" --set userPath="1" --set groupPath="1"
 udm users/user create "$@" --position "ou=Berlin,ou=People,ou=univention-demo-data,"$ldap_base"" --set "username"="karl" --set "description"="Karl Klampfer - Verkauf Hardware Berlin" --set "password"="univention" --set "firstname"="Karl" --set "lastname"="Klampfer" --set "organisation"="Broton Berlin" --set "jpegPhoto"="$(cat /usr/share/univention-demo-data/images/karl.klampfer.jpg|base64)" --set "employeeType"="Verkauf" --set "phone"="501" --set "roomNumber"="0815" --set "departmentNumber"="Hardware" --set "city"="Berlin" --set "employeeNumber"="10024"
 udm groups/group create "$@" --ignore_exist --position "ou=People,ou=univention-demo-data,"$ldap_base"" --set name="users office Berlin"
@@ -518,6 +517,62 @@ udm groups/group modify "$@" --dn "cn=users office OSS,ou=People,ou=univention-d
 udm container/ou create "$@" --ignore_exist --position "ou=Departments,ou=univention-demo-data,"$ldap_base"" --set name="Bremen" --set computerPath="1"
 udm computers/memberserver create "$@" --ignore_exist --position "ou=Departments,ou=univention-demo-data,"$ldap_base"" --set name="server-Bremen" --set network="cn=default,cn=networks,"$ldap_base""
 udm computers/windows create "$@"  --ignore_exists --position "ou=Bremen,ou=Departments,ou=univention-demo-data,"$ldap_base"" --set name="workstation5069" --set network="cn=default,cn=networks,"$ldap_base""
+if joinscript_check_version_in_range_executed "1" "4"; then
+	udm users/user modify "$@" --dn "uid=karl,ou=Berlin,ou=People,ou=univention-demo-data,"$ldap_base"" --set "jpegPhoto"="$(base64 -w0 /usr/share/univention-demo-data/images/karl.klampfer.jpg)" || exit 1
+	udm users/user modify "$@" --dn "uid=peter,ou=Berlin,ou=People,ou=univention-demo-data,"$ldap_base"" --set "jpegPhoto"="$(base64 -w0 /usr/share/univention-demo-data/images/peter.panik.jpg)" || exit 1
+	udm users/user modify "$@" --dn "uid=claudi,ou=Berlin,ou=People,ou=univention-demo-data,"$ldap_base"" --set "jpegPhoto"="$(base64 -w0 /usr/share/univention-demo-data/images/claudia.conrad.jpg)" || exit 1
+	udm users/user modify "$@" --dn "uid=hilde,ou=Muenchen,ou=People,ou=univention-demo-data,"$ldap_base"" --set "jpegPhoto"="$(base64 -w0 /usr/share/univention-demo-data/images/hilde.hitzig.jpg)" || exit 1
+	udm users/user modify "$@" --dn "uid=veit,ou=Bremen,ou=People,ou=univention-demo-data,"$ldap_base"" --set "jpegPhoto"="$(base64 -w0 /usr/share/univention-demo-data/images/veit.vogel.jpg)" || exit 1
+	udm users/user modify "$@" --dn "uid=bernd,ou=Berlin,ou=People,ou=univention-demo-data,"$ldap_base"" --set "jpegPhoto"="$(base64 -w0 /usr/share/univention-demo-data/images/bernd.brotox.jpg)" || exit 1
+	udm users/user modify "$@" --dn "uid=toni,ou=Stuttgart,ou=People,ou=univention-demo-data,"$ldap_base"" --set "jpegPhoto"="$(base64 -w0 /usr/share/univention-demo-data/images/toni.tonne.jpg)" || exit 1
+	udm users/user modify "$@" --dn "uid=olli,ou=Berlin,ou=People,ou=univention-demo-data,"$ldap_base"" --set "jpegPhoto"="$(base64 -w0 /usr/share/univention-demo-data/images/oliver.ohlig.jpg)" || exit 1
+	udm users/user modify "$@" --dn "uid=uwe,ou=Bremen,ou=People,ou=univention-demo-data,"$ldap_base"" --set "jpegPhoto"="$(base64 -w0 /usr/share/univention-demo-data/images/uwe.umsonst.jpg)" || exit 1
+	udm users/user modify "$@" --dn "uid=sarah,ou=Berlin,ou=People,ou=univention-demo-data,"$ldap_base"" --set "jpegPhoto"="$(base64 -w0 /usr/share/univention-demo-data/images/sarah.sahne.jpg)" || exit 1
+	udm users/user modify "$@" --dn "uid=lars,ou=Muenchen,ou=People,ou=univention-demo-data,"$ldap_base"" --set "jpegPhoto"="$(base64 -w0 /usr/share/univention-demo-data/images/lars.lecker.jpg)" || exit 1
+	udm users/user modify "$@" --dn "uid=wine,ou=Berlin,ou=People,ou=univention-demo-data,"$ldap_base"" --set "jpegPhoto"="$(base64 -w0 /usr/share/univention-demo-data/images/wilhelmine.winkelmann-wüstig.jpg)" || exit 1
+	udm users/user modify "$@" --dn "uid=baerbel,ou=Bremen,ou=People,ou=univention-demo-data,"$ldap_base"" --set "jpegPhoto"="$(base64 -w0 /usr/share/univention-demo-data/images/bärbel.bitte.jpg)" || exit 1
+	udm users/user modify "$@" --dn "uid=zanna,ou=Stuttgart,ou=People,ou=univention-demo-data,"$ldap_base"" --set "jpegPhoto"="$(base64 -w0 /usr/share/univention-demo-data/images/zannah.zappa.jpg)" || exit 1
+	udm users/user modify "$@" --dn "uid=xavier,ou=Bremen,ou=People,ou=univention-demo-data,"$ldap_base"" --set "jpegPhoto"="$(base64 -w0 /usr/share/univention-demo-data/images/xavier.xanathos.jpg)" || exit 1
+	udm users/user modify "$@" --dn "uid=hans,ou=Stuttgart,ou=People,ou=univention-demo-data,"$ldap_base"" --set "jpegPhoto"="$(base64 -w0 /usr/share/univention-demo-data/images/hans.hofer.jpg)" || exit 1
+	udm users/user modify "$@" --dn "uid=rachel,ou=Bremen,ou=People,ou=univention-demo-data,"$ldap_base"" --set "jpegPhoto"="$(base64 -w0 /usr/share/univention-demo-data/images/rachel.rust.jpg)" || exit 1
+	udm users/user modify "$@" --dn "uid=susi,ou=Bremen,ou=People,ou=univention-demo-data,"$ldap_base"" --set "jpegPhoto"="$(base64 -w0 /usr/share/univention-demo-data/images/susi.sonne.jpg)" || exit 1
+	udm users/user modify "$@" --dn "uid=ingo,ou=Bremen,ou=People,ou=univention-demo-data,"$ldap_base"" --set "jpegPhoto"="$(base64 -w0 /usr/share/univention-demo-data/images/ingo.iffel.jpg)" || exit 1
+	udm users/user modify "$@" --dn "uid=zoltan,ou=Berlin,ou=People,ou=univention-demo-data,"$ldap_base"" --set "jpegPhoto"="$(base64 -w0 /usr/share/univention-demo-data/images/zoltan.zorn.jpg)" || exit 1
+	udm users/user modify "$@" --dn "uid=petra,ou=Stuttgart,ou=People,ou=univention-demo-data,"$ldap_base"" --set "jpegPhoto"="$(base64 -w0 /usr/share/univention-demo-data/images/petra.pfennig.jpg)" || exit 1
+	udm users/user modify "$@" --dn "uid=fritz,ou=Berlin,ou=People,ou=univention-demo-data,"$ldap_base"" --set "jpegPhoto"="$(base64 -w0 /usr/share/univention-demo-data/images/fritz.funke.jpg)" || exit 1
+	udm users/user modify "$@" --dn "uid=willi,ou=Stuttgart,ou=People,ou=univention-demo-data,"$ldap_base"" --set "jpegPhoto"="$(base64 -w0 /usr/share/univention-demo-data/images/willi.witzig.jpg)" || exit 1
+	udm users/user modify "$@" --dn "uid=yvonne,ou=Muenchen,ou=People,ou=univention-demo-data,"$ldap_base"" --set "jpegPhoto"="$(base64 -w0 /usr/share/univention-demo-data/images/yvonne.ypsilon.jpg)" || exit 1
+	udm users/user modify "$@" --dn "uid=lisa,ou=Bremen,ou=People,ou=univention-demo-data,"$ldap_base"" --set "jpegPhoto"="$(base64 -w0 /usr/share/univention-demo-data/images/lisa.lustig.jpg)" || exit 1
+	udm users/user modify "$@" --dn "uid=anton,ou=Stuttgart,ou=People,ou=univention-demo-data,"$ldap_base"" --set "jpegPhoto"="$(base64 -w0 /usr/share/univention-demo-data/images/anton.aktie.jpg)" || exit 1
+	udm users/user modify "$@" --dn "uid=nick,ou=Bremen,ou=People,ou=univention-demo-data,"$ldap_base"" --set "jpegPhoto"="$(base64 -w0 /usr/share/univention-demo-data/images/nikolas.neuner.jpg)" || exit 1
+	udm users/user modify "$@" --dn "uid=heinz,ou=Berlin,ou=People,ou=univention-demo-data,"$ldap_base"" --set "jpegPhoto"="$(base64 -w0 /usr/share/univention-demo-data/images/heinz-rüdiger.hochstettenhauser.jpg)" || exit 1
+	udm users/user modify "$@" --dn "uid=gustav,ou=Muenchen,ou=People,ou=univention-demo-data,"$ldap_base"" --set "jpegPhoto"="$(base64 -w0 /usr/share/univention-demo-data/images/gustav.ganzschön.jpg)" || exit 1
+	udm users/user modify "$@" --dn "uid=erich,ou=Stuttgart,ou=People,ou=univention-demo-data,"$ldap_base"" --set "jpegPhoto"="$(base64 -w0 /usr/share/univention-demo-data/images/erich.ehrlich.jpg)" || exit 1
+	udm users/user modify "$@" --dn "uid=vera,ou=Muenchen,ou=People,ou=univention-demo-data,"$ldap_base"" --set "jpegPhoto"="$(base64 -w0 /usr/share/univention-demo-data/images/vera.vega.jpg)" || exit 1
+	udm users/user modify "$@" --dn "uid=ute,ou=Berlin,ou=People,ou=univention-demo-data,"$ldap_base"" --set "jpegPhoto"="$(base64 -w0 /usr/share/univention-demo-data/images/ute.untertan.jpg)" || exit 1
+	udm users/user modify "$@" --dn "uid=nora,ou=Berlin,ou=People,ou=univention-demo-data,"$ldap_base"" --set "jpegPhoto"="$(base64 -w0 /usr/share/univention-demo-data/images/nora.nockerl.jpg)" || exit 1
+	udm users/user modify "$@" --dn "uid=janine,ou=Muenchen,ou=People,ou=univention-demo-data,"$ldap_base"" --set "jpegPhoto"="$(base64 -w0 /usr/share/univention-demo-data/images/janine.jammer.jpg)" || exit 1
+	udm users/user modify "$@" --dn "uid=dagi,ou=Berlin,ou=People,ou=univention-demo-data,"$ldap_base"" --set "jpegPhoto"="$(base64 -w0 /usr/share/univention-demo-data/images/dagmar.dackel.jpg)" || exit 1
+	udm users/user modify "$@" --dn "uid=max,ou=Stuttgart,ou=People,ou=univention-demo-data,"$ldap_base"" --set "jpegPhoto"="$(base64 -w0 /usr/share/univention-demo-data/images/max.muster.jpg)" || exit 1
+	udm users/user modify "$@" --dn "uid=justus,ou=Berlin,ou=People,ou=univention-demo-data,"$ldap_base"" --set "jpegPhoto"="$(base64 -w0 /usr/share/univention-demo-data/images/justus.jonathan.jpg)" || exit 1
+	udm users/user modify "$@" --dn "uid=chris,ou=Stuttgart,ou=People,ou=univention-demo-data,"$ldap_base"" --set "jpegPhoto"="$(base64 -w0 /usr/share/univention-demo-data/images/christian.cux.jpg)" || exit 1
+	udm users/user modify "$@" --dn "uid=anna,ou=Berlin,ou=People,ou=univention-demo-data,"$ldap_base"" --set "jpegPhoto"="$(base64 -w0 /usr/share/univention-demo-data/images/anna.alster.jpg)" || exit 1
+	udm users/user modify "$@" --dn "uid=robbi,ou=Stuttgart,ou=People,ou=univention-demo-data,"$ldap_base"" --set "jpegPhoto"="$(base64 -w0 /usr/share/univention-demo-data/images/robert.rost.jpg)" || exit 1
+	udm users/user modify "$@" --dn "uid=keila,ou=Stuttgart,ou=People,ou=univention-demo-data,"$ldap_base"" --set "jpegPhoto"="$(base64 -w0 /usr/share/univention-demo-data/images/keila.kyle.jpg)" || exit 1
+	udm users/user modify "$@" --dn "uid=stefan,ou=Muenchen,ou=People,ou=univention-demo-data,"$ldap_base"" --set "jpegPhoto"="$(base64 -w0 /usr/share/univention-demo-data/images/stefan.stramm.jpg)" || exit 1
+	udm users/user modify "$@" --dn "uid=marti,ou=Bremen,ou=People,ou=univention-demo-data,"$ldap_base"" --set "jpegPhoto"="$(base64 -w0 /usr/share/univention-demo-data/images/marti.mcmanus.jpg)" || exit 1
+	udm users/user modify "$@" --dn "uid=olga,ou=Muenchen,ou=People,ou=univention-demo-data,"$ldap_base"" --set "jpegPhoto"="$(base64 -w0 /usr/share/univention-demo-data/images/olga.ostragowa.jpg)" || exit 1
+	udm users/user modify "$@" --dn "uid=gabi,ou=Bremen,ou=People,ou=univention-demo-data,"$ldap_base"" --set "jpegPhoto"="$(base64 -w0 /usr/share/univention-demo-data/images/gabi.gast.jpg)" || exit 1
+	udm users/user modify "$@" --dn "uid=quentin,ou=Muenchen,ou=People,ou=univention-demo-data,"$ldap_base"" --set "jpegPhoto"="$(base64 -w0 /usr/share/univention-demo-data/images/quentin.querentino.jpg)" || exit 1
+	udm users/user modify "$@" --dn "uid=ina,ou=Berlin,ou=People,ou=univention-demo-data,"$ldap_base"" --set "jpegPhoto"="$(base64 -w0 /usr/share/univention-demo-data/images/ina.igel.jpg)" || exit 1
+	udm users/user modify "$@" --dn "uid=moni,ou=Muenchen,ou=People,ou=univention-demo-data,"$ldap_base"" --set "jpegPhoto"="$(base64 -w0 /usr/share/univention-demo-data/images/moni.müssig.jpg)" || exit 1
+	udm users/user modify "$@" --dn "uid=fiona,ou=Stuttgart,ou=People,ou=univention-demo-data,"$ldap_base"" --set "jpegPhoto"="$(base64 -w0 /usr/share/univention-demo-data/images/fiona.finke.jpg)" || exit 1
+	udm users/user modify "$@" --dn "uid=tamara,ou=Stuttgart,ou=People,ou=univention-demo-data,"$ldap_base"" --set "jpegPhoto"="$(base64 -w0 /usr/share/univention-demo-data/images/tamara.tungsten.jpg)" || exit 1
+	udm users/user modify "$@" --dn "uid=erika,ou=Muenchen,ou=People,ou=univention-demo-data,"$ldap_base"" --set "jpegPhoto"="$(base64 -w0 /usr/share/univention-demo-data/images/erika.ernst.jpg)" || exit 1
+	udm users/user modify "$@" --dn "uid=xena,ou=Berlin,ou=People,ou=univention-demo-data,"$ldap_base"" --set "jpegPhoto"="$(base64 -w0 /usr/share/univention-demo-data/images/xena.xanadoo.jpg)" || exit 1
+	udm users/user modify "$@" --dn "uid=dom,ou=Bremen,ou=People,ou=univention-demo-data,"$ldap_base"" --set "jpegPhoto"="$(base64 -w0 /usr/share/univention-demo-data/images/dominik.denkste.jpg)" || exit 1
+fi
+
   "$@"
 joinscript_save_current_version "$@"
   "$@"

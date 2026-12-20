@@ -3,7 +3,7 @@
 # Univention SSL
 #  gencertificate script
 #
-# Copyright 2004-2025 Univention GmbH
+# Copyright 2004-2026 Univention GmbH
 #
 # https://www.univention.de/
 #

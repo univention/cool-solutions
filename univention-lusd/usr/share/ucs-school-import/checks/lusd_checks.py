@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 #
-# SPDX-FileCopyrightText: 2022-2025 Univention GmbH
+# SPDX-FileCopyrightText: 2022-2026 Univention GmbH
 # SPDX-License-Identifier: AGPL-3.0-only
 
 """
@@ -8,7 +8,9 @@ Configuration checks for gpg settings in LUSD import.
 """
 
 import os.path
+
 import gnupg
+
 from ucsschool.importer.exceptions import InitialisationError
 from ucsschool.importer.utils.configuration_checks import ConfigurationChecks
 
